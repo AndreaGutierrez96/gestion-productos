@@ -1,0 +1,31 @@
+.category-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+
+    label {
+      font-weight: 600;
+      font-size: 0.875rem;
+    }
+
+    input {
+      width: 100%;
+    }
+
+    .error {
+      color: #ef4444;
+      font-size: 0.75rem;
+    }
+  }
+
+  .actions {
+    display: flex;
+    gap: 0.5rem;
+    padding-top: 0.5rem;
+  }
+}
