@@ -1,0 +1,43 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="category-form">
+  <div class="field">
+    <label for="nombre">Nombre</label>
+    <input
+      id="nombre"
+      type="text"
+      pInputText
+      formControlName="nombre"
+      placeholder="Nombre de la categoría"
+    />
+    @if (form.controls.nombre.invalid && form.controls.nombre.touched) {
+      <small class="error">Nombre es requerido</small>
+    }
+  </div>
+
+  <div class="field">
+    <label for="descripcion">Descripción</label>
+    <input
+      id="descripcion"
+      type="text"
+      pInputText
+      formControlName="descripcion"
+      placeholder="Descripción de la categoría"
+    />
+    @if (form.controls.descripcion.invalid && form.controls.descripcion.touched) {
+      <small class="error">Descripción es requerida</small>
+    }
+  </div>
+
+  <div class="actions">
+    <p-button
+      type="submit"
+      [label]="category() ? 'Actualizar' : 'Guardar'"
+      [disabled]="form.invalid"
+    />
+    <p-button
+      type="button"
+      label="Cancelar"
+      severity="secondary"
+      (onClick)="onCancel()"
+    />
+  </div>
+</form>

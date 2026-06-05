@@ -1,0 +1,36 @@
+<p-table [value]="categories()" styleClass="p-datatable-sm p-datatable-striped">
+  <ng-template pTemplate="header">
+    <tr>
+      <th>Nombre</th>
+      <th>Descripción</th>
+      <th style="width: 10rem">Acciones</th>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="body" let-category>
+    <tr>
+      <td>{{ category.nombre }}</td>
+      <td>{{ category.descripcion }}</td>
+      <td class="actions">
+        <p-button
+          label="Editar"
+          severity="info"
+          size="small"
+          (onClick)="onEdit(category)"
+        />
+        <p-button
+          label="Eliminar"
+          severity="danger"
+          size="small"
+          (onClick)="onDelete(category)"
+        />
+      </td>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="emptymessage">
+    <tr>
+      <td colspan="3" class="empty-message">No hay categorías registradas.</td>
+    </tr>
+  </ng-template>
+</p-table>

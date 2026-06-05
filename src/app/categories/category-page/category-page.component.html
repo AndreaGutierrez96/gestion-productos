@@ -1,0 +1,47 @@
+<div class="category-page">
+  <div class="page-header">
+    <h2>Gestión de Categorías</h2>
+    @if (!showForm()) {
+      <p-button label="Nueva Categoría" icon="pi pi-plus" (onClick)="onNew()" />
+    }
+  </div>
+
+  @if (showForm()) {
+    <div class="form-section">
+      <h3>{{ selectedCategory() ? 'Editar Categoría' : 'Nueva Categoría' }}</h3>
+      <app-category-form
+        [category]="selectedCategory()"
+        (saved)="onSaved($event)"
+        (cancelled)="onCancelled()"
+      />
+    </div>
+  }
+
+  @if (pendingDelete()) {
+    <div class="confirm-delete">
+      <span>¿Eliminar la categoría <strong>{{ pendingDelete()?.nombre }}</strong>?</span>
+      <div class="confirm-actions">
+        <p-button
+          label="Sí, eliminar"
+          severity="danger"
+          size="small"
+          (onClick)="confirmDelete()"
+        />
+        <p-button
+          label="Cancelar"
+          severity="secondary"
+          size="small"
+          (onClick)="cancelDelete()"
+        />
+      </div>
+    </div>
+  }
+
+  <div class="list-section">
+    <app-category-list
+      [categories]="categories()"
+      (editRequested)="onEditRequested($event)"
+      (deleteRequested)="onDeleteRequested($event)"
+    />
+  </div>
+</div>
