@@ -1,0 +1,17 @@
+<p-dialog
+  [visible]="visible()"
+  [modal]="true"
+  [closable]="false"
+  [draggable]="false"
+  [resizable]="false"
+  header="Confirmar eliminación"
+>
+  <p class="confirm-message">
+    ¿Estás segura de que deseas eliminar <strong>{{ product()?.nombre }}</strong>?
+  </p>
+
+  <ng-template #footer>
+    <p-button label="Cancelar" severity="secondary" (onClick)="onCancel()" />
+    <p-button label="Confirmar" severity="danger" (onClick)="onConfirm()" />
+  </ng-template>
+</p-dialog>

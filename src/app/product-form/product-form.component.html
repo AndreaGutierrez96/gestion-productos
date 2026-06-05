@@ -1,0 +1,59 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="product-form">
+  <h2>Nuevo Producto</h2>
+
+  <div class="field">
+    <label for="nombre">Nombre</label>
+    <input
+      id="nombre"
+      type="text"
+      pInputText
+      formControlName="nombre"
+      placeholder="Nombre del producto"
+      [class.ng-invalid]="nombre.invalid && nombre.touched"
+    />
+    @if (nombre.invalid && nombre.touched) {
+      <small class="error">El nombre es requerido.</small>
+    }
+  </div>
+
+  <div class="field">
+    <label for="precio">Precio</label>
+    <p-inputnumber
+      inputId="precio"
+      formControlName="precio"
+      mode="currency"
+      currency="USD"
+      locale="en-US"
+      placeholder="0.00"
+      [class.ng-invalid]="precio.invalid && precio.touched"
+    />
+    @if (precio.invalid && precio.touched) {
+      @if (precio.errors?.['required']) {
+        <small class="error">El precio es requerido.</small>
+      } @else if (precio.errors?.['min']) {
+        <small class="error">El precio debe ser mayor a 0.</small>
+      }
+    }
+  </div>
+
+  <div class="field">
+    <label for="categoria">Categoría</label>
+    <input
+      id="categoria"
+      type="text"
+      pInputText
+      formControlName="categoria"
+      placeholder="Categoría del producto"
+      [class.ng-invalid]="categoria.invalid && categoria.touched"
+    />
+    @if (categoria.invalid && categoria.touched) {
+      <small class="error">La categoría es requerida.</small>
+    }
+  </div>
+
+  <p-button
+    type="submit"
+    label="Crear Producto"
+    icon="pi pi-check"
+  />
+</form>
